@@ -1,5 +1,9 @@
 # Yiqiao (Emily) Huang — Portfolio
 
+Deployed via:
+https://yiqiaohuang.com/
+https://emilyhuang.dev/
+
 Welcome to the one corner of the internet where I control the color palette.
 
 I'm a Computer Science student at the University of Florida, minoring in Business (class of 2028). I train computer vision models for research, build full-stack and AI products, and advise companies on AI and cloud infrastructure. Sleep is on the roadmap. It keeps getting pushed to the next sprint.
