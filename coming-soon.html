@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emily (Yiqiao) Huang — Coming Soon</title>
+  <meta name="description" content="Emily (Yiqiao) Huang — Personal portfolio, resume, and projects. Launching soon at emilyhuang.dev and yiqiaohuang.com." />
+  <meta property="og:title" content="Emily (Yiqiao) Huang — Coming Soon" />
+  <meta property="og:description" content="Portfolio, resume, and selected projects. Launching soon." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='url(%23g)'%3EEH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070d;
+      --surface: rgba(13, 18, 32, 0.58);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f6fc;
+      --muted: #9aa7bf;
+      --subtle: #64728c;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --violet: #c084fc;
+      --emerald: #34d399;
+      --mx: 50%;
+      --my: 40%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated Aurora Mesh */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora::before,
+    .aurora::after {
+      content: '';
+      position: absolute;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.34;
+      will-change: transform;
+    }
+
+    .aurora::before {
+      top: -22vmax;
+      left: -14vmax;
+      background: radial-gradient(circle, var(--cyan), var(--indigo) 55%, transparent 72%);
+      animation: driftA 18s ease-in-out infinite alternate;
+    }
+
+    .aurora::after {
+      bottom: -24vmax;
+      right: -14vmax;
+      background: radial-gradient(circle, var(--violet), var(--indigo) 50%, transparent 72%);
+      animation: driftB 22s ease-in-out infinite alternate;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.13), transparent 60%);
+      transition: background 0.12s linear;
+    }
+
+    /* Fine architectural grid */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 48%, #000 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 48%, #000 20%, transparent 80%);
+    }
+
+    canvas#stars {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(12vw, 10vh) scale(1.14); }
+    }
+
+    @keyframes driftB {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-10vw, -8vh) scale(0.95); }
+    }
+
+    /* Main card */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .card-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 28px;
+      padding: 1.5px;
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.5),
+        rgba(255, 255, 255, 0.08) 38%,
+        rgba(255, 255, 255, 0.04) 62%,
+        rgba(192, 132, 252, 0.5)
+      );
+      box-shadow:
+        0 30px 90px -20px rgba(0, 0, 0, 0.85),
+        0 0 60px -20px rgba(99, 102, 241, 0.35);
+      animation: floatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card {
+      position: relative;
+      border-radius: 26.5px;
+      background: var(--surface);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      padding: 3.25rem 2.5rem 2.75rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(129, 140, 248, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Status Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cfe4ff;
+      margin-bottom: 1.75rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    /* Name & Title */
+    h1 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(2.6rem, 7vw, 4.15rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      background: linear-gradient(120deg, #ffffff 15%, #bae6fd 45%, #c7d2fe 70%, #e9d5ff 95%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 9s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .legal-name {
+      margin-top: 0.55rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .headline {
+      margin-top: 1.65rem;
+      font-size: clamp(1.1rem, 2.6vw, 1.32rem);
+      font-weight: 400;
+      color: #dce5f4;
+      min-height: 1.9em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--cyan);
+      margin-left: 3px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .subtitle {
+      margin: 0.55rem auto 0;
+      max-width: 440px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Progress bar */
+    .progress-block {
+      margin: 2.1rem auto 0;
+      max-width: 390px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 0.55rem;
+    }
+
+    .progress-meta span:last-child {
+      color: var(--cyan);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      width: 68%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--violet));
+      background-size: 200% 100%;
+      animation: barGlow 3.2s linear infinite;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+
+    @keyframes barGlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Upcoming section chips */
+    .chips {
+      margin-top: 1.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .chip {
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.79rem;
+      color: #c8d4ea;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.01em;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.09);
+    }
+
+    /* Actions */
+    .actions {
+      margin-top: 2.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.92), rgba(129, 140, 248, 0.92));
+      color: #050814;
+      box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -8px rgba(56, 189, 248, 0.8);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.13);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: rgba(192, 132, 252, 0.45);
+      background: rgba(192, 132, 252, 0.09);
+    }
+
+    /* Domain switcher */
+    .domains {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    .domain-pill {
+      padding: 0.36rem 0.82rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .domain-pill.active {
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .domain-pill:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    footer {
+      color: var(--subtle);
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 30;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 2.5rem 1.4rem 2.2rem;
+      }
+      .actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora::before,
+      .aurora::after,
+      .pulse-dot,
+      h1,
+      .progress-fill,
+      .caret {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="card-wrap">
+      <section class="card">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span>Coming Soon</span>
+        </div>
+
+        <h1>Emily Huang</h1>
+        <p class="legal-name">Yiqiao Huang</p>
+
+        <div class="headline">
+          <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+        </div>
+
+        <p class="subtitle">
+          A new personal home for my resume, projects, and story is currently taking shape.
+          Check back soon — exciting things are on the way.
+        </p>
+
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span>Site Status</span>
+            <span>In Progress · 68%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="chips" aria-label="Upcoming sections">
+          <span class="chip">Resume / CV</span>
+          <span class="chip">About Me</span>
+          <span class="chip">Selected Projects</span>
+          <span class="chip">Contact</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="copyBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Site Link</span>
+          </button>
+          <button class="btn btn-ghost" id="sparkBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+            <span>Launch Spark</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="domains" aria-label="Official domains">
+      <a class="domain-pill" data-host="emilyhuang.dev" href="https://emilyhuang.dev">emilyhuang.dev</a>
+      <a class="domain-pill" data-host="yiqiaohuang.com" href="https://yiqiaohuang.com">yiqiaohuang.com</a>
+    </nav>
+
+    <footer>© 2026 Emily (Yiqiao) Huang · Launching Soon</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
+  <script>
+    // Highlight current domain pill
+    const host = window.location.hostname.replace(/^www\./, '').toLowerCase();
+    const pills = document.querySelectorAll('.domain-pill');
+    let matched = false;
+    pills.forEach(p => {
+      if (p.dataset.host === host) {
+        p.classList.add('active');
+        matched = true;
+      }
+    });
+    if (!matched && pills[0]) pills[0].classList.add('active');
+
+    // Typewriter phrases
+    const phrases = [
+      'Portfolio & Resume — Launching Soon.',
+      'Builder. Learner. Problem Solver.',
+      'Projects & Story Coming Shortly.'
+    ];
+    const typedEl = document.getElementById('typed');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      typedEl.textContent = phrases[0];
+    } else {
+      let pIdx = 0, cIdx = 0, deleting = false;
+      const tick = () => {
+        const current = phrases[pIdx];
+        if (!deleting) {
+          cIdx++;
+          typedEl.textContent = current.slice(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            return setTimeout(tick, 1900);
+          }
+          setTimeout(tick, 46);
+        } else {
+          cIdx--;
+          typedEl.textContent = current.slice(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            return setTimeout(tick, 320);
+          }
+          setTimeout(tick, 24);
+        }
+      };
+      tick();
+    }
+
+    // Cursor glow
+    window.addEventListener('pointermove', e => {
+      document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+      document.documentElement.style.setProperty('--my', e.clientY + 'px');
+    }, { passive: true });
+
+    // Toast + Copy link
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const url = window.location.origin.startsWith('http') ? window.location.origin : 'https://emilyhuang.dev';
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Copied ' + url);
+      } catch {
+        showToast(url);
+      }
+    });
+
+    // Interactive constellation particles + spark burst
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+    const pointer = { x: -9999, y: -9999 };
+    const count = Math.min(72, Math.floor((w * h) / 18000));
+    const particles = [];
+    const sparks = [];
+
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        r: Math.random() * 1.6 + 0.6,
+        a: Math.random() * 0.5 + 0.25
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+    window.addEventListener('pointermove', e => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    }, { passive: true });
+
+    document.getElementById('sparkBtn').addEventListener('click', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ox = rect.left + rect.width / 2;
+      const oy = rect.top + rect.height / 2;
+      const colors = ['#38bdf8', '#818cf8', '#c084fc', '#34d399', '#ffffff'];
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.2;
+        const speed = 2.2 + Math.random() * 4.5;
+        sparks.push({
+          x: ox,
+          y: oy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          r: 1.8 + Math.random() * 2.2,
+          color: colors[i % colors.length]
+        });
+      }
+      showToast('See you at launch ✨');
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!reduced) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 230, 253, ${p.a})`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x, dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 125) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / 125) * 0.16})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+
+        const pdx = p.x - pointer.x, pdy = p.y - pointer.y;
+        const pdist = Math.hypot(pdx, pdy);
+        if (pdist < 165) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - pdist / 165) * 0.28})`;
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.96;
+        s.vy *= 0.96;
+        s.vy += 0.04;
+        s.life -= 0.022;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  </script>
+</body>
+</html>
