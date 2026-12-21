@@ -10,7 +10,9 @@ I didn't start in Computer Science. I started in Computer Engineering, where I l
 
 Here's why it stung. In high school I was the all-A's honors student. I didn't drop things. My academic ego had never been told no, and suddenly it was being told no by a breadboard. Leaving Computer Engineering felt like failing out loud, and my ego took it personally for a while.
 
-It was for the better. I pivoted to CS, and I didn't dip a toe in. I went **ALL IN**. I mean *ALL IN*: CS, AI systems, and building things nonstop. Not "someday" projects. Real products, with real users, shipped. In software, a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship. Everything below came after that switch.
+It was for the better. I pivoted to CS, and I didn't dip a toe in. I went **ALL IN**. I mean *ALL IN*: CS, AI systems, and building things nonstop. Not "someday" projects. Real products, with real users, shipped. In software, a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship.
+
+And I did. Not to brag, but I built Momentum-er. Meyay.ai is a team effort with my dad, and honestly, we make such a good team. Everything below came after that switch.
 
 Plot twist: I went back to hardware anyway. Not for a grade this time, just because I refused to let the breadboard win. Even as a CS major, I taught myself Arduino from scratch with YouTube, tutorials and a lot of manuals, one blinking LED at a time. This time it worked. The breadboard and I are on speaking terms again.
 
@@ -36,6 +38,8 @@ Ember, the AI coach, turns real progress into XP, streaks and a cartoon UF campu
 **[Meyay.ai](https://meyay.ai/)**: describe an app, get a real one
 
 Six AI agents plan, build, review, security-check and test each app before anyone sees it. I build the Studio, the website and the backend on Cloudflare Workers, D1 and R2.
+
+Meyay.ai is a father-daughter collaboration: my dad and I build it together, and we make such a good team. Family dinner occasionally turns into a product meeting. Nobody minds.
 
 - One prompt made Neon Brick Breaker: mouse and touch controls, scoring, three lives, and Start, Pause and Restart buttons. Yes, I've played it. No, I won't share my high score.
 - Prompt to working app in minutes. Writing the prompt is the hard part, so the Studio shows people how to write better ones.
