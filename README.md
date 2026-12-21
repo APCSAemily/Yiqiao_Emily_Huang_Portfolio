@@ -4,6 +4,8 @@ Deployed via:
 https://yiqiaohuang.com/ , 
 https://emilyhuang.dev/
 
+Prefer paper? Grab the [PDF version](Yiqiao_Emily_Huang_Portfolio.pdf): 8 pages, every link still clickable.
+
 Welcome to the one corner of the internet where I control the color palette.
 
 I'm a Computer Science student at the University of Florida, minoring in Business (class of 2028). I train computer vision models for research, build full-stack and AI products, and advise companies on AI and cloud infrastructure. Sleep is on the roadmap. It keeps getting pushed to the next sprint.
@@ -108,6 +110,7 @@ You can also put the folder on any static host, such as GitHub Pages.
 - `index.html`: the whole site. HTML, CSS and a little JavaScript, all in one file.
 - `*.webp`: screenshots, posters and YouTube thumbnails.
 - `*.mp4`: short demo clips. They play only while they're on screen, so your laptop fan can relax.
+- `Yiqiao_Emily_Huang_Portfolio.pdf`: the whole site as an 8-page PDF, for job portals and anyone who likes to print things.
 
 ### Little details you might miss
 
