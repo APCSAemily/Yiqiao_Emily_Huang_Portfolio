@@ -6,11 +6,13 @@ I'm a Computer Science student at the University of Florida, minoring in Busines
 
 ### How I got here
 
-I didn't start in Computer Science. I started in Computer Engineering, where I learned two things: how to wire a breadboard, and how it feels to wire seven labs' worth of them while surviving on zero breaks. Somewhere between the jumper wires and the third "why is this LED not on", I got deflated.
+I didn't start in Computer Science. I started in Computer Engineering, where I learned two things: how to wire a breadboard, and how it feels to wire seven labs' worth of them while surviving on zero breaks. I spent 20+ hours on each lab, untangling jumper wires and rechecking every connection, and they still didn't work. Twenty hours. Per lab. Still nothing. I got deflated.
 
 Here's why it stung. In high school I was the all-A's honors student. I didn't drop things. My academic ego had never been told no, and suddenly it was being told no by a breadboard. Leaving Computer Engineering felt like failing out loud, and my ego took it personally for a while.
 
-It was for the better. I pivoted to CS, and I didn't dip a toe in. I went **ALL IN**. I mean *ALL IN*: CS, AI systems, and building things nonstop. Not "someday" projects. Real products, with real users, shipped. In software, a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship. Everything below came after that switch, and the breadboard skills still show up now and then, like when a Raspberry Pi needs wiring.
+It was for the better. I pivoted to CS, and I didn't dip a toe in. I went **ALL IN**. I mean *ALL IN*: CS, AI systems, and building things nonstop. Not "someday" projects. Real products, with real users, shipped. In software, a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship. Everything below came after that switch.
+
+Plot twist: I went back to hardware anyway. Not for a grade this time, just because I refused to let the breadboard win. Even as a CS major, I taught myself Arduino from scratch with YouTube, tutorials and a lot of manuals, one blinking LED at a time. This time it worked. The breadboard and I are on speaking terms again.
 
 This repo is my portfolio site: one page, a lot of beetles, and a city skyline that has opinions about sunsets.
 
