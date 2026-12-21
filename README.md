@@ -6,9 +6,11 @@ I'm a Computer Science student at the University of Florida, minoring in Busines
 
 ### How I got here
 
-I didn't start in Computer Science. I started in Computer Engineering, where I learned two things: how to wire a breadboard, and how it feels to wire seven labs' worth of them while surviving on zero breaks. Somewhere between the jumper wires and the third "why is this LED not on", I got deflated. That was a real setback, and it stung.
+I didn't start in Computer Science. I started in Computer Engineering, where I learned two things: how to wire a breadboard, and how it feels to wire seven labs' worth of them while surviving on zero breaks. Somewhere between the jumper wires and the third "why is this LED not on", I got deflated.
 
-So I pivoted to CS and went all in on software, where a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship. Everything below came after that switch, and the breadboard skills still show up now and then, like when a Raspberry Pi needs wiring.
+Here's why it stung. In high school I was the all-A's honors student. I didn't drop things. My academic ego had never been told no, and suddenly it was being told no by a breadboard. Leaving Computer Engineering felt like failing out loud, and my ego took it personally for a while.
+
+It was for the better. I pivoted to CS and went all in on software, where a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship. Everything below came after that switch, and the breadboard skills still show up now and then, like when a Raspberry Pi needs wiring.
 
 This repo is my portfolio site: one page, a lot of beetles, and a city skyline that has opinions about sunsets.
 
