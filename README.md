@@ -1,7 +1,7 @@
 # Yiqiao (Emily) Huang — Portfolio
 
 Deployed via:
-https://yiqiaohuang.com/
+https://yiqiaohuang.com/ , 
 https://emilyhuang.dev/
 
 Welcome to the one corner of the internet where I control the color palette.
