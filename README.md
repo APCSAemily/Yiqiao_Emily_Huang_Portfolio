@@ -39,8 +39,6 @@ Ember, the AI coach, turns real progress into XP, streaks and a cartoon UF campu
 
 Six AI agents plan, build, review, security-check and test each app before anyone sees it. I build the Studio, the website and the backend on Cloudflare Workers, D1 and R2.
 
-Meyay.ai is a father-daughter collaboration: my dad and I build it together, and we make such a good team. Family dinner occasionally turns into a product meeting. Nobody minds.
-
 - One prompt made Neon Brick Breaker: mouse and touch controls, scoring, three lives, and Start, Pause and Restart buttons. Yes, I've played it. No, I won't share my high score.
 - Prompt to working app in minutes. Writing the prompt is the hard part, so the Studio shows people how to write better ones.
 
