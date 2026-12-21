@@ -4,6 +4,12 @@ Welcome to the one corner of the internet where I control the color palette.
 
 I'm a Computer Science student at the University of Florida, minoring in Business (class of 2028). I train computer vision models for research, build full-stack and AI products, and advise companies on AI and cloud infrastructure. Sleep is on the roadmap. It keeps getting pushed to the next sprint.
 
+### How I got here
+
+I didn't start in Computer Science. I started in Computer Engineering, where I learned two things: how to wire a breadboard, and how it feels to wire seven labs' worth of them while surviving on zero breaks. Somewhere between the jumper wires and the third "why is this LED not on", I got deflated. That was a real setback, and it stung.
+
+So I pivoted to CS and went all in on software, where a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship. Everything below came after that switch, and the breadboard skills still show up now and then, like when a Raspberry Pi needs wiring.
+
 This repo is my portfolio site: one page, a lot of beetles, and a city skyline that has opinions about sunsets.
 
 ---
