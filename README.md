@@ -7,7 +7,7 @@ Inside you'll find:
 - **Momentum-er**: an AI task manager with a coach named Ember, who believes in you more than your to-do list does. 50+ users in 4 countries, none of them my mom. Probably.
 - **Meyay.ai**: you describe an app, and it builds the app. Yes, it can make games. No, I haven't stopped playing them.
 - **The Bark and Ambrosia Beetle Gallery**: computer vision that spots beetles so scientists don't have to squint. Gallery pages now load 17x faster, because beetles deserve good UX too.
-- **Videos** of me building things, explaining Calculus 3, and occasionally talking to a Raspberry Pi car like it's a pet.
+- **Content**: software builds, app demos, and Calculus 3 for anyone brave enough.
 - **Experience and skills**, for the recruiters who scrolled past the beetles. Hi. I'm open to Summer 2027 internships.
 
 ## Running it
