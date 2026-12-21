@@ -12,7 +12,7 @@ Here's why it stung. In high school I was the all-A's honors student. I didn't d
 
 It was for the better. I pivoted to CS, and I didn't dip a toe in. I went **ALL IN**. I mean *ALL IN*: CS, AI systems, and building things nonstop. Not "someday" projects. Real products, with real users, shipped. In software, a mistake costs a `Ctrl+Z` instead of a fried component. Turns out the problem was never building things. I just wanted to build things that could ship.
 
-And I did. Not to brag, but I built Momentum-er. Meyay.ai is a team effort with my dad, and honestly, we make such a good team. Everything below came after that switch.
+And I did. Not to brag, but I built Momentum-er. Meyay.ai is a team effort with my dad, and honestly, we make such a good team. 
 
 Plot twist: I went back to hardware anyway. Not for a grade this time, just because I refused to let the breadboard win. Even as a CS major, I taught myself Arduino from scratch with YouTube, tutorials and a lot of manuals, one blinking LED at a time. This time it worked. The breadboard and I are on speaking terms again.
 
