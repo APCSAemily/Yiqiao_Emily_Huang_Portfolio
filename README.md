@@ -14,7 +14,9 @@ This repo is my portfolio site: one page, a lot of beetles, and a city skyline t
 
 **[Momentum-er](https://momentum-er.com/)**: a gamified AI task manager
 
-Ember, the AI coach, turns real progress into XP, streaks and a cartoon UF campus you can actually walk around. Study in Smathers Library on a focus timer, spend XP at the Broward sushi bar, play alligator mini-games, and check in at Turlington for points. Every building does something, which is more than I can say for some group project members.
+*The origin story:* Momentum-er started life as a class project, the kind that's supposed to get graded and then quietly retire to a forgotten folder. It didn't retire. I kept adding features long after the grade came back: an AI coach, then a campus, then a sushi bar, then actual users. At some point a homework assignment turned into a product with a domain name and an incubator spot. Nobody warned me that "just one more feature" never ends.
+
+Ember, the AI coach, turns real progress into XP, streaks and a cartoon UF campus you can actually walk around. Study in Smathers Library on a focus timer, spend XP at the Broward sushi bar, play alligator mini-games, and check in at Turlington for points. Every building does something, which is more than most class projects can say a semester later.
 
 - 50+ users in 4 countries, none of them my mom. Probably.
 - 60+ API endpoints and 18 tables, built end to end: Flask API, database, frontend, sign-in and the AI coaching.
